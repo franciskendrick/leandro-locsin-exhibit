@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -30,6 +30,9 @@
       </span>
     </a>
 
+    <button class="lx-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
     <nav class="lx-nav" id="primary-nav" aria-label="Primary navigation">
       <a href="index.html"><span class="lx-nav-number">01</span>Exhibit</a>
       <a href="biography.html"><span class="lx-nav-number">02</span>Biography</a>
@@ -269,7 +272,7 @@
         </p>
       </div>
 
-      <div class="facts-grid" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
+      <div class="facts-grid facts-grid--3">
         <div class="fact-card" style="min-height: auto;">
           <summary>Line</summary>
           <p style="font-size: 14px; line-height: 1.65; color: rgba(235, 213, 171, 0.88);">Dominant horizontal cantilever bands, vertical support piers, and sweeping curved parabolic arches.</p>
@@ -420,5 +423,6 @@
     });
   </script>
 
+  <script src="js/nav.js" defer></script>
 </body>
 </html>

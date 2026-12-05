@@ -59,10 +59,13 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
   min-height: 100vh;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
@@ -251,6 +254,45 @@ img {
 
 .lx-header.scrolled .lx-nav-number {
   color: var(--accent-green);
+}
+
+.lx-nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  cursor: pointer;
+}
+
+.lx-nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.lx-nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.lx-nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.lx-nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.lx-nav-toggle:focus-visible {
+  outline: 2px solid var(--highlight-green);
+  outline-offset: 4px;
 }
 
 /* ==========================================================================
@@ -744,6 +786,40 @@ img {
   color: var(--warm-beige);
 }
 
+/* RESPONSIVE UTILITY GRIDS & MEDIA (Recommendation 1) */
+.facts-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.facts-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.info-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 20px 0;
+}
+
+.media-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-bottom: 20px;
+}
+
+.work-hero-img {
+  width: 100%;
+  height: clamp(240px, 48vw, 480px);
+  object-fit: cover;
+}
+
+.work-sub-img {
+  width: 100%;
+  height: clamp(180px, 32vw, 250px);
+  object-fit: cover;
+}
+
 /* RESPONSIVE BREAKPOINTS */
 @media (max-width: 1180px) {
   .lx-home-hero {
@@ -765,18 +841,89 @@ img {
   }
 }
 
+@media (max-width: 1024px) {
+  .facts-grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .lx-nav-toggle {
+    display: inline-flex;
+  }
+
+  .lx-nav {
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: var(--space-2) clamp(20px, 5vw, 80px) var(--space-3);
+    background: var(--bg-dark);
+    border-bottom: 1px solid var(--line-light);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    display: none;
+  }
+
+  .lx-header.scrolled .lx-nav {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(27, 33, 26, 0.14);
+  }
+
+  .lx-nav.is-open {
+    display: flex;
+  }
+
+  .lx-nav a {
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(235, 213, 171, 0.12);
+  }
+
+  .lx-header.scrolled .lx-nav a {
+    border-bottom-color: var(--line);
+  }
+}
+
 @media (max-width: 850px) {
   .split-grid {
     grid-template-columns: 1fr;
   }
-  .exhibit-grid {
+  .exhibit-grid,
+  .facts-grid,
+  .facts-grid--2,
+  .info-grid,
+  .info-grid--3 {
     grid-template-columns: 1fr;
   }
-  .facts-grid {
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: var(--space-6) var(--space-2);
+  }
+
+  .lx-home-hero {
+    padding: 96px var(--space-2) var(--space-6);
+    gap: var(--space-4);
+  }
+
+  .facts-grid--3,
+  .media-pair {
     grid-template-columns: 1fr;
   }
-  .info-grid {
-    grid-template-columns: 1fr;
+
+  .exhibit-card {
+    height: 240px;
+    padding: var(--space-3);
+  }
+
+  .footer-wrap {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

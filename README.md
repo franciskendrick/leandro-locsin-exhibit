@@ -46,23 +46,3 @@ Leandro-V-Locsin-Exhibit/
 ├── css/
 │   └── style.css
 └── assets/              # Archival photos, portraits, building photography, and team 1x1 headshots
-```
-
-## Recomendations
-Based on the development experience of building this virtual exhibition, the development team recommends the following improvements for future iterations:
-
-### 1. Cross-Compatibility and Responsive Design
-* **Issue:** The current layout fails to adapt dynamically to different screen sizes.
-* **Recommendation:** Implement [CSS Media Queries](https://www.w3schools.com/css/css3_mediaqueries.asp) or a responsive layout model (like [Flexbox](https://www.w3schools.com/css/css3_flexbox.asp) or [Grid](https://www.w3schools.com/css/css_grid.asp)) to ensure the website automatically scales and formats correctly across all platforms.
-
-### 2. Page Transitions and Animations
-* **Issue:** Navigating between the different car categories and pages feels abrupt and entirely static.
-* **Recommendation:** Utilize [CSS transitions](https://www.w3schools.com/css/css3_transitions.asp) and keyframe animations to create smooth hover effects and fluid page routing.
-
-### 3. Standardized Typography & Modular Scale
-* **Issue:** Font sizes for subtitles, cards, and metadata were chosen arbitrarily (e.g., mixing 12px and 14px) on the fly without a consistent scale.
-* **Recommendation:** Use a modular typographic scale based on Robert Bringhurst's [The Elements of Typographic Style](https://readings.design/PDF/the_elements_of_typographic_style.pdf) and an 8px grid baseline. This ensures all font sizes follow mathematical proportions for a clean visual hierarchy.
-
-### 4. Collaborative UI Component Standards & Team Communication
-* **Issue:** Button styles were inconsistent because team members styled them independently (e.g., some button hovers shifted to dark green while others shifted to light green).
-* **Recommendation:** Establish a centralized design system at the start of the project and keep team members aligned on button states, colors, and padding to ensure visual cohesion.

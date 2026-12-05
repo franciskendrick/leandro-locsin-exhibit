@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -30,6 +30,9 @@
       </span>
     </a>
 
+    <button class="lx-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
     <nav class="lx-nav" id="primary-nav" aria-label="Primary navigation">
       <a href="index.html"><span class="lx-nav-number">01</span>Exhibit</a>
       <a href="biography.html" aria-current="page"><span class="lx-nav-number">02</span>Biography</a>
@@ -104,7 +107,7 @@
 
         <div class="split-image-col">
           <figure class="photo-block">
-            <img src="assets\images\photos of leandro\w-family\SaveClip.App_484909330_1057111433104027_3010562930166598524_n 2.jpg" alt="Young Leandro V. Locsin studying artwork" style="aspect-ratio: 4 / 3; width: 100%; object-fit: cover;">
+            <img src="assets/images/photos of leandro/w-family/SaveClip.App_484909330_1057111433104027_3010562930166598524_n 2.jpg" alt="Young Leandro V. Locsin studying artwork" style="aspect-ratio: 4 / 3; width: 100%; object-fit: cover;">
             <figcaption style="color: var(--ink);">
               <strong>Early Artistic Foundations</strong> — Developing a deep appreciation for music and fine arts before shifting focus to architectural design.
             </figcaption>
@@ -115,12 +118,12 @@
       <!-- SUBSECTION 2: ARCHITECTURAL STUDIES & TRANSITION TO PRACTICE (TWO SIDE-BY-SIDE PHOTOS LEFT, TEXT RIGHT) -->
       <div class="split-grid" style="align-items: center;">
         <div class="split-image-col">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="media-pair">
             <figure class="photo-block">
-              <img src="assets\images\photos of leandro\study ust\image-115-e1777437687176-768x1024.png" alt="Leandro V. Locsin student portrait 1" style="aspect-ratio: 1 / 1; width: 100%; object-fit: cover;">
+              <img src="assets/images/photos of leandro/study ust/image-115-e1777437687176-768x1024.png" alt="Leandro V. Locsin student portrait 1" style="aspect-ratio: 1 / 1; width: 100%; object-fit: cover;">
             </figure>
             <figure class="photo-block">
-              <img src="assets\images\photos of leandro\kid leandro\leandro-locsin-12e05dcc-7b14-445a-a152-117004b69dd-resize-750.jpeg" alt="Leandro V. Locsin student portrait 2" style="aspect-ratio: 1 / 1; width: 100%; object-fit: cover;">
+              <img src="assets/images/photos of leandro/kid leandro/leandro-locsin-12e05dcc-7b14-445a-a152-117004b69dd-resize-750.jpeg" alt="Leandro V. Locsin student portrait 2" style="aspect-ratio: 1 / 1; width: 100%; object-fit: cover;">
             </figure>
           </div>
           <figcaption style="margin-top: 10px; font-size: 13.5px; color: var(--ink);">
@@ -341,7 +344,7 @@
       </div>
 
       <!-- CENTERED 3x2 STRICT GRID CONTAINER ON DARK BACKGROUND -->
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto 48px auto;">
+      <div class="facts-grid facts-grid--3" style="max-width: 1100px; margin: 0 auto 48px auto;">
         
         <article class="fact-card" style="background: #252d24; border: 1px solid rgba(235, 213, 171, 0.25); min-height: auto; text-align: left;">
           <summary style="color: var(--warm-beige); text-align: left;">National Artist for Architecture (1990)</summary>
@@ -431,5 +434,6 @@
     });
   </script>
 
+  <script src="js/nav.js" defer></script>
 </body>
 </html>
