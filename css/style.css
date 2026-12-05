@@ -17,6 +17,14 @@
 
   /* MODULAR TYPOGRAPHIC SCALE (Major Third 1.25, 16px base) & 8px BASELINE */
   --space-unit: 8px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-10: 80px;
+  --space-12: 96px;
   --text-xs: 0.75rem;      /* 12px - metadata / captions */
   --text-sm: 0.875rem;     /* 14px - subtitles / labels */
   --text-base: 1rem;       /* 16px - body copy */
@@ -175,7 +183,7 @@ img {
 .lx-brand-mark i:nth-child(3) { width: 85%; }
 
 .lx-brand-copy strong {
-  font-size: 14px;
+  font-size: var(--text-sm);
   line-height: 1.2;
 }
 
@@ -203,12 +211,12 @@ img {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 8px 0;
+  padding: var(--space-1) 0;
   color: inherit;
 }
 
@@ -237,7 +245,7 @@ img {
 .lx-nav-number {
   color: var(--highlight-green);
   font-family: var(--font-title);
-  font-size: 12px;
+  font-size: var(--text-xs);
   transition: color 0.3s ease;
 }
 
@@ -474,7 +482,7 @@ img {
 }
 
 .section {
-  padding: 90px clamp(20px, 7vw, 100px);
+  padding: var(--space-12) clamp(20px, 7vw, 100px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -573,16 +581,16 @@ img {
 }
 
 .info-card dt {
-  font-size: 13.5px;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--highlight-green);
-  margin-bottom: 10px;
+  margin-bottom: var(--space-1);
 }
 
 .info-card dd {
-  font-size: 16px;
+  font-size: var(--text-base);
   font-weight: 500;
   color: var(--warm-beige);
   line-height: 1.55;
@@ -594,14 +602,14 @@ img {
 .facts-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin: 36px 0;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
 }
 
 .fact-card {
   min-height: 190px;
   height: 100%;
-  padding: 24px;
+  padding: var(--space-3);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(235, 213, 171, 0.2);
   border-top: 3px solid var(--highlight-green);
@@ -609,20 +617,19 @@ img {
 }
 
 .fact-card summary {
-  font-size: 20px;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--highlight-green);
   cursor: pointer;
-  margin-bottom: 12px;
-  outline: none;
+  margin-bottom: var(--space-1);
   line-height: 1.3;
 }
 
 .fact-card p {
-  font-size: 13.5px;
+  font-size: var(--text-sm);
   line-height: 1.65;
   color: rgba(235, 213, 171, 0.85);
-  margin-top: 8px;
+  margin-top: var(--space-1);
 }
 
 /* ==========================================================================
@@ -630,13 +637,13 @@ img {
    ========================================================================== */
 .exhibit-grid-container {
   max-width: 960px;
-  margin: 36px auto 0 auto;
+  margin: var(--space-5) auto 0 auto;
 }
 
 .exhibit-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  gap: var(--space-3);
 }
 
 .exhibit-card {
@@ -645,7 +652,7 @@ img {
   flex-direction: column;
   justify-content: flex-end;
   height: 290px;
-  padding: 28px;
+  padding: var(--space-4);
   box-sizing: border-box;
   border: 1px solid var(--line);
   overflow: hidden;
@@ -675,14 +682,14 @@ img {
 }
 
 .exhibit-card-title {
-  font-size: 22px;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--warm-beige);
-  margin-bottom: 6px;
+  margin-bottom: var(--space-1);
 }
 
 .exhibit-card-desc {
-  font-size: 13.5px;
+  font-size: var(--text-sm);
   line-height: 1.55;
   color: rgba(235, 213, 171, 0.85);
 }
@@ -716,12 +723,20 @@ img {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--space-3);
 }
 
 .footer-copy {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: rgba(235, 213, 171, 0.75);
+}
+
+.lx-nav a:focus-visible,
+.fact-card summary:focus-visible,
+.exhibit-card:focus-visible,
+.site-footer a:focus-visible {
+  outline: 2px solid var(--highlight-green);
+  outline-offset: 4px;
 }
 
 .footer-copy strong {
