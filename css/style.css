@@ -717,3 +717,98 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   PAGE TRANSITIONS & ARCHITECTURAL ANIMATIONS (Recommendation 2)
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-out 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes archReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lx-home-hero,
+.page-hero,
+.info-card,
+.fact-card,
+.exhibit-card {
+  animation: archReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.info-card,
+.fact-card,
+.exhibit-card,
+.lx-hero-portrait-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+}
+
+.info-card:hover,
+.fact-card:hover,
+.exhibit-card:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .lx-home-hero,
+  .page-hero,
+  .info-card,
+  .fact-card,
+  .exhibit-card {
+    animation: none !important;
+  }
+
+  .info-card,
+  .fact-card,
+  .exhibit-card,
+  .lx-hero-portrait-card {
+    transition: none !important;
+  }
+
+  .info-card:hover,
+  .fact-card:hover,
+  .exhibit-card:hover {
+    transform: none !important;
+  }
+}
