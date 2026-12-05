@@ -14,6 +14,20 @@
   /* STRICT FONT FAMILIES */
   --font-title: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* MODULAR TYPOGRAPHIC SCALE (Major Third 1.25, 16px base) & 8px BASELINE */
+  --space-unit: 8px;
+  --text-xs: 0.75rem;      /* 12px - metadata / captions */
+  --text-sm: 0.875rem;     /* 14px - subtitles / labels */
+  --text-base: 1rem;       /* 16px - body copy */
+  --text-lg: 1.25rem;      /* 20px - step 1 */
+  --text-xl: 1.563rem;     /* 25px - step 2 */
+  --text-2xl: 1.953rem;    /* 31.25px - step 3 */
+  --text-3xl: 2.441rem;    /* 39.06px - step 4 */
+  --text-4xl: 3.052rem;    /* 48.83px - step 5 */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-base: 1.5;     /* 24px = 3 x 8px baseline */
 }
 
 * {
@@ -23,6 +37,7 @@
 }
 
 html {
+  font-size: 16px;
   scroll-behavior: smooth;
 }
 
@@ -31,8 +46,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
   -webkit-font-smoothing: antialiased;
 }
 
